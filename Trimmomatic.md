@@ -57,3 +57,44 @@ do
 		>& ${BASE}.trim.out
 done
 ```
+
+## Rerun FastQC
+
+To gauge how well our trimming step improved the input reads, run FastQC again. I like to run this in a sub-directory within the directory where I run trimming:
+
+```
+mkdir fastqc_trim
+cd fastqc_trim
+```
+
+Run the following as a `.qsh` script:
+
+```
+#!/bin/bash
+
+#PBS -N 1_Fastqc
+#PBS -l walltime=00:20:00
+#PBS -j oe
+
+source ~/.bashrc
+mamba activate fastqc
+cd $PBS_O_WORKDIR
+
+for f in /zfs/musc3/huffmat/ATAC-Seq/analysis/2_trimmomatic/*.paired.fastq
+do
+	filename=$(basename "$f")
+	base="${filename%%.fastq*}"
+	echo "filename $filename base $base"
+	mkdir -p $base.fastQC
+
+	fastqc -o $base.fastQC --threads 10 $f >& $base.fastQC.out
+done
+```
+
+Once this is done, run multiqc:
+
+```
+mamba activate fastqc
+multiqc .
+mv multiqc_report.html jordan_ATAC_trimmed_multiqc_report.html
+```
