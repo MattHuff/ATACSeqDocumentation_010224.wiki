@@ -4,6 +4,5 @@ Steps of the pipeline:
 1. [[FastQC]] - Quality Control
 2. [[Trimmomatic]] - Read Trimming
 3. [[Bowtie2]] - Read Mapping
-4. Harvard ATAC-Seq Module - Remove mtDNA Reads
-5. Picard Tools - Remove Duplicates
-6. MACS2 - Call Peaks
+4. [[BAM Processing]] - Remove mtDNA Reads, Unpaired Reads, and Duplicate Reads
+5. [[MACS2]] - Call Peaks
