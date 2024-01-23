@@ -54,3 +54,16 @@ do
 		samtools sort -o ${BASE}_bowtie_sorted.bam
 done
 ```
+
+## Index Files
+
+Just as the index file for the genome is used to help Bowtie2 align reads to the genome, BAM index (.bai) files are needed for downstream programs to read the files efficiently. This is created using `samtools index`, and I recommend running it after you produce a new `.bam` file.
+
+```
+mamba activate bowtie
+
+for b in /zfs/musc3/huffmat/ATAC-Seq/analysis/3_bowtie2/*.bam
+do
+	samtools index $b
+done
+```
