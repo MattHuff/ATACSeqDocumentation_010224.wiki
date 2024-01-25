@@ -6,3 +6,5 @@ Steps of the pipeline:
 3. [[Bowtie2]] - Read Mapping
 4. [[BAM Processing]] - Remove mtDNA Reads, Unpaired Reads, and Duplicate Reads
 5. [[MACS2]] - Call Peaks
+6. [[DeepTools]] - Convert BAMs to BigWigs
+7. [[Tracklayer]] - Visualization with R
