@@ -5,7 +5,7 @@ I ultimately used [Trackplot](https://github.com/PoisonAlien/trackplot) to visua
 Trackplot itself is a fairly simple install. Using either `devtools` or `remotes`, use the `install_github()` command to obtain it as a package:
 
 ```
-remotes::install_github(repo = "poisonalien/trackplot"
+remotes::install_github(repo = "poisonalien/trackplot")
 ```
 
 If you try to run it now, however, it will fail - there are command-line dependencies it needs to run. This documentation will attempt to go through these dependencies so that you have no surprises when running the command.
